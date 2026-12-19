@@ -1,0 +1,69 @@
+{
+  "name": "dynamolock",
+  "version": "0.1.0",
+  "description": "Distributed locks on Amazon DynamoDB for Node.js, compatible with AWS's Java DynamoDB Lock Client (AWS SDK v3, TypeScript).",
+  "author": "Abdul Moueed Alvi",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Abdulmoueed6Alvi/dynamolock#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Abdulmoueed6Alvi/dynamolock.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Abdulmoueed6Alvi/dynamolock/issues"
+  },
+  "keywords": [
+    "dynamodb",
+    "lock",
+    "distributed-lock",
+    "mutex",
+    "lease",
+    "aws",
+    "aws-sdk-v3",
+    "leader-election",
+    "dynamodb-lock-client"
+  ],
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/cjs-package.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@aws-sdk/client-dynamodb": "^3.400.0"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1194.0",
+    "@types/node": "^22.20.8",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7"
+  }
+}
