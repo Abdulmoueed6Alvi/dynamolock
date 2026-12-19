@@ -1,0 +1,40 @@
+name: Publish to npm
+
+# Runs when a GitHub release is published (tag it v0.1.0, v0.1.1, ...), or by hand
+# from the Actions tab ("Run workflow").
+#
+# Publishing uses npm trusted publishing (OIDC), so no token is stored once it is set up:
+# on npmjs.com, open the package's Settings > Trusted publishing and add GitHub Actions
+# with owner Abdulmoueed6Alvi, repository dynamolock, workflow publish.yml.
+# npm only offers that for a package that already exists, so the very first version can
+# be published with an npm token saved as the repository secret NPM_TOKEN instead.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/dynamolock
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm install -g npm@latest
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public

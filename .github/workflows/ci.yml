@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["20", "22", "24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+          cache-dependency-path: test/java/pom.xml
+      - name: Install moto (a local DynamoDB for the tests)
+        run: python -m pip install "moto[server]>=5"
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Download the Java lock client with Maven (retries on network errors)
+        working-directory: test/java
+        run: |
+          for i in 1 2 3; do
+            mvn -q -B -Dmaven.wagon.http.retryHandler.count=3 dependency:build-classpath -Dmdep.outputFile=classpath.txt && break
+            sleep 20
+          done
+          test -s classpath.txt
+      - name: Type-check
+        run: npm run typecheck
+      - name: Test (including the Java client side by side)
+        env:
+          DYNAMOLOCK_REQUIRE_JAVA: "1"
+          MOTO_PYTHON: python
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Check both builds load
+        run: |
+          node -e "const m = require('./dist/cjs/index.js'); if (!m.DynamoDBLockClient) process.exit(1)"
+          node --input-type=module -e "import { DynamoDBLockClient } from './dist/esm/index.js'; if (!DynamoDBLockClient) process.exit(1)"
