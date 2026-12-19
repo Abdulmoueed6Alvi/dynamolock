@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+test/java/build/
+test/java/target/
+test/java/classpath.txt
