@@ -1,5 +1,5 @@
 {
-  "name": "dynamolock",
+  "name": "@abdulmoueed6alvi/dynamolock",
   "version": "0.1.0",
   "description": "Distributed locks on Amazon DynamoDB for Node.js, compatible with AWS's Java DynamoDB Lock Client (AWS SDK v3, TypeScript).",
   "author": "Abdul Moueed Alvi",
@@ -39,6 +39,9 @@
       }
     },
     "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "files": [
     "dist",

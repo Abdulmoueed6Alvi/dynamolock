@@ -1,5 +1,7 @@
 # dynamolock
 
+On npm as [`@abdulmoueed6alvi/dynamolock`](https://www.npmjs.com/package/@abdulmoueed6alvi/dynamolock).
+
 Distributed locks on Amazon DynamoDB for Node.js, **compatible with AWS's Java
 [DynamoDB Lock Client](https://github.com/awslabs/amazon-dynamodb-lock-client)**.
 Built on the AWS SDK for JavaScript v3, written in TypeScript.
@@ -17,7 +19,7 @@ official AWS library and is not affiliated with Amazon.
 ## Install
 
 ```bash
-npm install dynamolock @aws-sdk/client-dynamodb
+npm install @abdulmoueed6alvi/dynamolock @aws-sdk/client-dynamodb
 ```
 
 Node.js 20 or newer. Works with `import` and `require`.
@@ -26,7 +28,7 @@ Node.js 20 or newer. Works with `import` and `require`.
 
 ```ts
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
-import { DynamoDBLockClient } from "dynamolock";
+import { DynamoDBLockClient } from "@abdulmoueed6alvi/dynamolock";
 
 const ddb = new DynamoDBClient({});
 await DynamoDBLockClient.createLockTable(ddb, "locks", { wait: true }); // once; on-demand billing
