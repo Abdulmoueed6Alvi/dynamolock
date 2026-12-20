@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: npm
-      url: https://www.npmjs.com/package/dynamolock
+      url: https://www.npmjs.com/package/@abdulmoueed6alvi/dynamolock
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
